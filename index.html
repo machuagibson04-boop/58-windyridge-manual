@@ -1574,7 +1574,7 @@ main { overflow-x: hidden; }
                   </div>
                   <p class="overlay-title" id="overlay-title"></p>
                   <p class="overlay-text" id="overlay-text"></p>
-                  <p class="overlay-note" id="overlay-note">Manual demonstration only – no cinema equipment is controlled.</p>
+                  <p class="overlay-note" id="overlay-note">Simulation only.</p>
                   <button type="button" class="overlay-close" id="overlay-dismiss">Return to remote</button>
                 </div>
 
@@ -1597,7 +1597,7 @@ main { overflow-x: hidden; }
 
           <!-- Round hard buttons -->
           <div class="hard-row">
-            <button type="button" class="hard round power" data-control="power" aria-label="Red power button: completes the shutdown after standby">
+            <button type="button" class="hard round power" data-control="power" aria-label="Red power button">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5v8"></path><path d="M6.4 6.6a8 8 0 1 0 11.2 0"></path></svg>
             </button>
             <button type="button" class="hard round" data-control="microphone" aria-label="Microphone button: not configured">
@@ -1762,7 +1762,7 @@ main { overflow-x: hidden; }
           <button type="button" class="key-btn" data-keypad="internal" data-key="shutdown" aria-label="Shutdown Cinema, press and hold about two seconds" aria-describedby="internal-keypad-feedback">
             <span class="key-led" aria-hidden="true"></span>
             <span class="key-label">Shutdown Cinema</span>
-            <span class="key-tags"><span class="key-tag hold">Hold 2s</span><span class="key-tag">Standby</span></span>
+            <span class="key-tags"><span class="key-tag hold">Hold 2s</span></span>
             <span class="key-fill" aria-hidden="true"></span>
           </button>
         </div>
@@ -1771,7 +1771,7 @@ main { overflow-x: hidden; }
           <span class="kf-text">Press a button to see its function here and on the simulated remote screen.</span>
           <span class="kf-note">Demonstration only – no equipment is controlled.</span>
         </div>
-        <p class="keypad-note"><strong>Activate Cinema</strong> starts the system. <strong>Music Mode</strong> activates music mode; choose a music source afterwards. <strong>Shutdown Cinema</strong> places the cinema equipment into standby. Hold each of these for about two seconds.</p>
+        <p class="keypad-note"><strong>Activate Cinema</strong> starts the system. <strong>Music Mode</strong> activates music mode; choose a music source afterwards. <strong>Shutdown Cinema</strong> shuts down the cinema system. Hold each of these for about two seconds.</p>
       </article>
 
       <article class="keypad-card" id="external-keypad">
@@ -1849,32 +1849,34 @@ main { overflow-x: hidden; }
         <h3>Music Mode</h3>
         <ol class="proc-steps">
           <li><span>Press and hold <strong>Music Mode</strong> for about two seconds. <span class="device">Internal black keypad</span></span></li>
+          <li><span>Or press <strong>Play Music</strong> in Quick Actions on the remote. <span class="device">Remote</span></span></li>
           <li><span>Select the music source you want to listen to.</span></li>
           <li><span>The projector may briefly illuminate and then switch itself off. This is normal.</span></li>
         </ol>
-        <p class="proc-foot">If the projector is still on after about two minutes, try the Play Music quick action.</p>
       </article>
 
       <article class="proc-card" id="proc-shutdown">
         <p class="proc-num">03 · Shutdown</p>
         <h3>Shut down the cinema</h3>
         <ol class="proc-steps">
-          <li><span>On the remote, open Quick Actions and press <strong>Shutdown Cinema</strong>. The equipment enters standby. <span class="device">Remote</span></span></li>
-          <li><span>Press the <strong>red power button</strong> to complete the shutdown. <span class="device">Remote</span></span></li>
-          <li><span>Or press and hold <strong>Shutdown Cinema</strong> for about two seconds. <span class="device">Internal black keypad</span></span></li>
+          <li><span>On the remote, open Quick Actions and press <strong>Shutdown Cinema</strong> to fully shut down the system. <span class="device">Remote</span></span></li>
+          
+          <li><span>Or press and hold <strong>Shutdown Cinema</strong> for about two seconds to fully shut down the system. <span class="device">Internal black keypad</span></span></li>
         </ol>
-        <p class="proc-foot">The external white keypad cannot shut down the cinema equipment.</p>
+        <p class="proc-foot">The external white keypad cannot shut down the cinema equipment. The projector may remain on for about one minute while cooling.</p>
       </article>
     </div>
+
+    <p class="proc-foot" style="margin:16px 0 0">If you press a Quick Action by mistake, wait about <strong>one minute</strong>, then press the action you intended.</p>
 
     <div class="notes-grid">
       <div class="note-card" id="projector-note">
         <h4>Projector cooling</h4>
-        <p>The projector may take approximately <strong>one minute</strong> to switch off while it completes its cooling process. This is normal. Do not disconnect the projector's power during shutdown.</p>
+        <p>The projector may remain on for approximately <strong>one minute</strong> while it completes its cooling process. This is normal. Do not disconnect the projector's power during shutdown.</p>
       </div>
       <div class="note-card warn">
-        <h4>Projector still on in Music Mode?</h4>
-        <p>If it has not switched off after approximately <strong>two minutes</strong>, try the <strong>Play Music</strong> quick action on the remote. Allow the projector to finish its shutdown process.</p>
+        <h4>Music Mode projector behaviour</h4>
+        <p>The projector may briefly illuminate and then switch off. This is normal. If a Quick Action is pressed by mistake, wait about one minute before selecting the action you intended.</p>
       </div>
     </div>
   </section>
@@ -1917,7 +1919,7 @@ main { overflow-x: hidden; }
   "use strict";
 
   var NOT_CONFIGURED = "This function is not configured.";
-  var SIM_NOTE = "Manual demonstration only \u2013 no cinema equipment is controlled.";
+  var SIM_NOTE = "Simulation only; this manual does not control the real equipment.";
 
   /* -------------------------------------------------------------
      Shared UI: guide panel, screen overlay, toast, announcements
@@ -1976,7 +1978,7 @@ main { overflow-x: hidden; }
     screenStateBeforeMessage = null;
     if (!state) return;
     if (state.page !== currentPage) showPage(state.page);
-    if (state.volume && state.volumeLabel) showVolumePanel(state.volumeLabel, true);
+    if (state.volume && state.volumeLabel) showVolumePanel(state.volumeLabel, false);
   }
 
   function queueOverlayHide(delay) {
@@ -2002,6 +2004,7 @@ main { overflow-x: hidden; }
 
   function hideOverlay() {
     window.clearTimeout(overlayTimer);
+    overlayPaused = false;
     overlay.hidden = true;
   }
 
@@ -2051,7 +2054,7 @@ main { overflow-x: hidden; }
     quick: {
       title: "QUICK ACTIONS",
       heading: "Quick Actions page",
-      text: "Activate Cinema, Shutdown Cinema and Play Music. The red power button on the remote completes the shutdown."
+      text: "Activate Cinema, Shutdown Cinema and Play Music. Shutdown Cinema fully shuts down the system."
     },
     lighting: {
       title: "LIGHTING",
@@ -2181,23 +2184,11 @@ main { overflow-x: hidden; }
   }
 
   /* -------------------------------------------------------------
-     Simulated shutdown sequence
+     Remote power-button explanation
   ------------------------------------------------------------- */
-  var shutdownStarted = false;
-
   function pressPower() {
-    if (shutdownStarted) {
-      shutdownStarted = false;
-      showOverlay("SHUTDOWN COMPLETE",
-        "The red power button has completed the shutdown sequence. Allow the projector approximately one minute to finish cooling and switch off. Do not disconnect the equipment during shutdown.",
-        { tag: "CONFIRMED SEQUENCE", note: "Simulated sequence \u2013 the real cinema is not controlled." });
-      setGuide("confirmed", "Red power button", "Completes the shutdown. The projector may take approximately one minute to switch off.");
-    } else {
-      showOverlay("RED POWER BUTTON",
-        "This button completes the shutdown. First open Quick Actions and press Shutdown Cinema to enter standby, then press this red power button to finish.",
-        { tag: "CONFIRMED SEQUENCE", note: "Simulated sequence \u2013 the real cinema is not controlled." });
-      setGuide("confirmed", "Red power button", "This completes the shutdown sequence. Begin with Shutdown Cinema in Quick Actions.");
-    }
+    showOverlay("RED POWER BUTTON", "Power button.", { tag: "BUTTON" });
+    setGuide("neutral", "Red power button", "Power button.");
   }
 
   /* -------------------------------------------------------------
@@ -2212,15 +2203,15 @@ main { overflow-x: hidden; }
     "navigation-ring": { label: "NAVIGATION RING", special: "ring" },
     "menu-system": {
       label: "MENU (\u2630)",
-      description: "Opens the remote's menu control. This manual does not open or control a real device menu."
+      description: "Opens the remote menu."
     },
     "menu": {
       label: "MENU",
-      description: "Opens the on-screen menu of the selected source. In this manual the button only displays this explanation; it does not open a menu on the real equipment."
+      description: "Opens the on-screen menu of the selected source."
     },
     "exit": {
       label: "EXIT",
-      description: "Exits the current screen or menu of the selected source. This manual does not control a connected device."
+      description: "Exits the current screen or menu of the selected source."
     },
     "arrow-up": {
       label: "UP ARROW",
@@ -2231,15 +2222,15 @@ main { overflow-x: hidden; }
       description: "Moves the selection down. On this remote the navigation ring and the up and down arrows are used for on-screen navigation; they do not open a real device menu."
     },
     "last": { label: "LAST", description: "Returns to the previous channel or item where supported by the selected source." },
-    "play": { label: "PLAY", description: "Starts or resumes playback of the selected source. This manual does not confirm behaviour for a specific device." },
-    "pause": { label: "PAUSE", description: "Pauses playback of the selected source. This manual does not confirm behaviour for a specific device." },
-    "stop": { label: "STOP", description: "Stops playback of the selected source. This manual does not confirm behaviour for a specific device." },
+    "play": { label: "PLAY", description: "Starts or resumes playback of the selected source." },
+    "pause": { label: "PAUSE", description: "Pauses playback of the selected source." },
+    "stop": { label: "STOP", description: "Stops playback of the selected source." },
     "rewind": { label: "REWIND", description: "Rewinds playback of the selected source where supported." },
     "fast-forward": { label: "FAST FORWARD", description: "Fast-forwards playback of the selected source where supported." },
     "previous": { label: "PREVIOUS", description: "Moves to the previous track, chapter or item where supported by the selected source." },
     "next": { label: "NEXT", description: "Moves to the next track, chapter or item where supported by the selected source." },
-    "brightness-down": { label: "BRIGHTNESS DOWN", description: "Reduces the lighting brightness. The demonstration does not change the real lighting." },
-    "brightness-up": { label: "BRIGHTNESS UP", description: "Increases the lighting brightness. The demonstration does not change the real lighting." },
+    "brightness-down": { label: "BRIGHTNESS DOWN", description: "Reduces the lighting brightness." },
+    "brightness-up": { label: "BRIGHTNESS UP", description: "Increases the lighting brightness." },
     "microphone": { label: "MICROPHONE", unconfigured: true },
     "guide": { label: "GUIDE", unconfigured: true },
     "info": { label: "INFORMATION", unconfigured: true },
@@ -2291,7 +2282,7 @@ main { overflow-x: hidden; }
     }
     if (direction === "up" || direction === "down") {
       showOverlay(direction === "up" ? "UP" : "DOWN",
-        "Moves the selection " + direction + " on the selected source. This manual does not open or control a real device menu.",
+        "Moves the selection " + direction + " on the selected source.",
         { tag: "NAVIGATION" });
       setGuide("confirmed", "Navigation ring \u2013 " + direction, "Moves the on-screen selection " + direction + ". No connected device is controlled by this manual.");
       return;
@@ -2347,18 +2338,16 @@ main { overflow-x: hidden; }
     var action = button.getAttribute("data-screen-action");
 
     if (action === "activate") {
-      shutdownStarted = false;
       showOverlay("ACTIVATE CINEMA", "Quick action that starts the cinema system. Choose a source from the Media page when ready.",
         { tag: "CONFIRMED QUICK ACTION" });
       setGuide("confirmed", "Activate Cinema", "Starts the cinema system. Choose a source from the Media page when ready.");
     } else if (action === "shutdown") {
-      shutdownStarted = true;
-      showOverlay("STANDBY INITIATED",
-        "Shutdown Cinema initiates standby for the cinema equipment. Then press the red power button on the remote to complete the shutdown. The projector may take approximately one minute to cool.",
-        { tag: "STEP 1 OF 2" });
-      setGuide("confirmed", "Shutdown Cinema", "Initiates standby for the cinema equipment. The red power button then completes the shutdown.");
+      showOverlay("SHUTDOWN CINEMA",
+        "This quick action fully shuts down the cinema system. The projector may remain on for approximately one minute while it cools. This is normal; do not disconnect its power.",
+        { tag: "CONFIRMED QUICK ACTION" });
+      setGuide("confirmed", "Shutdown Cinema", "Fully shuts down the cinema system. Allow about one minute for projector cooling.");
     } else if (action === "music") {
-      showOverlay("PLAY MUSIC", "Useful if the projector has not switched off within about two minutes of entering Music Mode.",
+      showOverlay("PLAY MUSIC", "Starts Music Mode. If selected by mistake, wait about one minute, then select the action you intended.",
         { tag: "CONFIRMED QUICK ACTION" });
       setGuide("confirmed", "Play Music", "A quick action that can be tried if the projector is still on after approximately two minutes in Music Mode. It may take about a minute to cool. This is guidance, not a guarantee.");
     } else if (action === "source") {
@@ -2375,7 +2364,7 @@ main { overflow-x: hidden; }
         row.classList.toggle("is-selected", row === button);
       });
       hideOverlay();
-      setGuide("confirmed", scene, "Lighting scene from the remote's Lighting page. The demonstration does not change real lighting.");
+      setGuide("confirmed", scene, "Lighting scene from the remote's Lighting page.");
       showToast(scene + " selected (demonstration)", 2400);
       announce(scene + " lighting scene selected in the demonstration.");
     }
@@ -2405,17 +2394,17 @@ main { overflow-x: hidden; }
         activate: {
           label: "Activate Cinema", short: "Activate Cinema", hold: true, tone: "active",
           title: "Activate Cinema",
-          text: "Starts the cinema activation sequence. Hold for about two seconds; the action is not triggered by a short press."
+          text: "Starts the cinema. Hold for about two seconds; the action is not triggered by a short press."
         },
         music: {
           label: "Music Mode", short: "Music Mode", hold: true, tone: "active",
           title: "Music Mode selected",
-          text: "Selects music mode. Choose a music source afterwards. The projector may briefly illuminate and then switch off; this is normal."
+          text: "Selects Music Mode. Choose a music source afterwards. The projector may briefly illuminate and then switch off; this is normal."
         },
         shutdown: {
           label: "Shutdown Cinema", short: "Shutdown Cinema", hold: true, tone: "active",
           title: "Shutdown Cinema",
-          text: "Initiates the cinema equipment's standby procedure. The projector may take approximately one minute to cool; do not disconnect its power."
+          text: "Fully shuts down the cinema system. The projector may remain on for approximately one minute while it cools; do not disconnect its power."
         }
       }
     },
@@ -2468,8 +2457,9 @@ main { overflow-x: hidden; }
 
   function triggerKeypad(kp, key) {
     var pad = KEYPADS[kp];
+    if (!pad) return;
     var action = pad.actions[key];
-    if (!pad || !action) return;
+    if (!action) return;
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-keypad="' + kp + '"]'), function (button) {
       button.classList.remove("is-active", "is-pressed");
@@ -2632,22 +2622,22 @@ main { overflow-x: hidden; }
       target: "proc-start",
       kind: "Operation",
       title: "Start the cinema",
-      text: "Hold Activate Cinema for about two seconds on the internal keypad, or use Quick Actions on the remote.",
+      text: "Press Activate Cinema in Quick Actions on the remote, or hold Activate Cinema for about two seconds on the internal keypad.",
       keywords: "start startup turn on cinema activate power on watch film begin"
     },
     {
       target: "proc-music",
       kind: "Operation",
       title: "Music Mode",
-      text: "Hold Music Mode for about two seconds, then select a music source. The projector may briefly illuminate and switch off.",
+      text: "Press Play Music in Quick Actions on the remote, or hold Music Mode for about two seconds on the internal keypad, then select a music source. The projector may briefly illuminate and switch off.",
       keywords: "music mode listen songs audio source music mode"
     },
     {
       target: "proc-shutdown",
       kind: "Operation",
       title: "Shut down the cinema",
-      text: "Shutdown Cinema enters standby; the red power button completes the shutdown. On the internal keypad, hold Shutdown Cinema.",
-      keywords: "shutdown shut down switch off turn off standby power red button cinema"
+      text: "Press Shutdown Cinema in Quick Actions on the remote, or hold Shutdown Cinema for about two seconds on the internal keypad, to fully shut down the system.",
+      keywords: "shutdown shut down switch off turn off power cinema"
     },
     {
       target: "projector-note",
@@ -2660,8 +2650,8 @@ main { overflow-x: hidden; }
       target: "projector-note",
       kind: "Projector",
       title: "Play Music quick action",
-      text: "If the projector has not switched off after about two minutes in Music Mode, try Play Music.",
-      keywords: "play music quick action projector stuck music two minutes"
+      text: "If a quick action is pressed by mistake, wait about one minute before pressing the action you intended. The projector may stay on for about one minute while cooling.",
+      keywords: "play music music mode projector quick action accidental wait one minute"
     },
     {
       target: "external-keypad",
